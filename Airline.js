@@ -20,13 +20,14 @@ while(multipleInputs == true){
 	}
 	multipleInputs = multipleBookings()
 }
-	console.log(" Alright thank you for using us")
+	
+console.log(" Alright thank you for using us")
 
 
 
 
 function displayMenu(){
-	console.log("====== Welcome to Emirates Airline ======\nPlease type 	1 for FirstClass\nPlease type 2 for SecondClass")
+	console.log("====== Welcome to Emirates Airline ======\nPlease type 1 for FirstClass\nPlease type 2 for SecondClass")
 	let userSeatChoice = Number(prompt("Which option do you choose: "))
 	return userSeatChoice
 }
@@ -43,14 +44,14 @@ function seatAssignment(userSeatChoice){
 		return secondClassOutput
 	}
 	else {
-	return
+		return seatAssignment(userSeatChoice)
 	}
 }
 
 
 function firstClass(userSeatChoice){
 	switch(userSeatChoice){
-    		case1:{ 
+    		case 1:{ 
 			console.log("Welcome to First class")
                		for(let index = 0; index < 5; index++){
                     		if(airPlaneSeats[index] == false){
@@ -64,7 +65,7 @@ function firstClass(userSeatChoice){
                         		}
                     			else{
                         			console.log("Sorry there are no available seats for First class")
-     						while ( true){  
+     						while(true){  
  							let firstInput = prompt("Would it be acceptable by you to be assigned to Economy class(yes/no)?: ")  
  							if(firstInput.toLowerCase() == "yes"){
    								let userSeatChoice = displayMenu()
@@ -90,7 +91,7 @@ function firstClass(userSeatChoice){
                 
                 
                 
-function secondClass(userSeatChoice) {
+function secondClass(userSeatChoice){
 	switch(userSeatChoice) {
      		case 2:{
                 	console.log("Welcome to Economy class")
@@ -126,10 +127,18 @@ function secondClass(userSeatChoice) {
                 
         }
 }
+/*function invalidSeatArrangment(userSeatChoice){
+	switch(userSeatChoice){
+		default:{ 
+			console.log("Invalid Input")
+		}
+	return seatAssignment(userSeatChoice)
+	}
+}*/
 function multipleBookings(){
-	let bookings = prompt("Do you wish to close the whole program(yes/no): ")
+	let bookings = prompt("Do you wish to close the whole program type yes or no: ")
 	if(bookings.toLowerCase() == "no"){
-   	return true
+   		return true
    	}
    	else if(bookings.toLowerCase() == "yes"){
   		return false
@@ -139,5 +148,4 @@ function multipleBookings(){
   		return true
   	}
 }
-
-
+}
